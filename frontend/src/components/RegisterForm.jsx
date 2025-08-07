@@ -409,31 +409,135 @@ const RegisterForm = ({ onRegister, onSwitchToLogin }) => {
           </button>
 
           <div className="register-footer">
-            <p>
-              Already have an account?{' '}
+            <div style={{
+              background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              padding: '20px',
+              marginTop: '24px',
+              textAlign: 'center'
+            }}>
+              <p style={{ 
+                fontSize: '14px', 
+                color: '#64748b', 
+                margin: '0 0 12px 0',
+                fontWeight: '500'
+              }}>
+                Already have an account?
+              </p>
               <button
                 type="button"
                 onClick={onSwitchToLogin}
-                className="link-button"
+                style={{
+                  background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+                  color: 'white',
+                  border: 'none',
+                  padding: '12px 24px',
+                  borderRadius: '8px',
+                  fontWeight: '600',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                  boxShadow: '0 4px 14px rgba(37, 99, 235, 0.3)'
+                }}
+                onMouseOver={(e) => {
+                  e.target.style.transform = 'translateY(-1px)';
+                  e.target.style.boxShadow = '0 6px 20px rgba(37, 99, 235, 0.4)';
+                }}
+                onMouseOut={(e) => {
+                  e.target.style.transform = 'translateY(0)';
+                  e.target.style.boxShadow = '0 4px 14px rgba(37, 99, 235, 0.3)';
+                }}
               >
-                Sign In
+                Sign In to Your Account
               </button>
-            </p>
+              <p style={{ 
+                fontSize: '12px', 
+                color: '#94a3b8', 
+                margin: '8px 0 0 0',
+                lineHeight: '1.4'
+              }}>
+                Access your existing account and continue your journey
+              </p>
+            </div>
           </div>
         </form>
 
-        <div className="user-type-switcher">
-          <p>Register as different user type:</p>
-          <div className="user-type-buttons">
-            {['customer', 'manager', 'salesrep'].map(type => (
-              <button
-                key={type}
-                onClick={() => setUserType(type)}
-                className={`user-type-button ${userType === type ? 'active' : ''}`}
-                style={userType === type ? { backgroundColor: config.color } : {}}
-              >
-                {type === 'salesrep' ? 'Sales Rep' : type.charAt(0).toUpperCase() + type.slice(1)}
-              </button>
+        <div className="user-type-switcher" style={{
+          background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
+          padding: '24px 32px',
+          borderTop: '1px solid #e2e8f0'
+        }}>
+          <p style={{
+            fontSize: '15px',
+            color: '#475569',
+            margin: '0 0 16px',
+            fontWeight: '600'
+          }}>
+            Choose Your Account Type
+          </p>
+          <p style={{
+            fontSize: '13px',
+            color: '#64748b',
+            margin: '0 0 20px',
+            lineHeight: '1.5'
+          }}>
+            Select the type of account that best matches your role and needs
+          </p>
+          <div className="user-type-buttons" style={{
+            display: 'flex',
+            gap: '12px',
+            justifyContent: 'center',
+            flexWrap: 'wrap'
+          }}>
+            {[
+              { 
+                type: 'customer', 
+                label: 'Customer', 
+                description: 'Browse and purchase vehicles'
+              },
+              { 
+                type: 'salesrep', 
+                label: 'Sales Rep', 
+                description: 'Manage sales and clients'
+              },
+              { 
+                type: 'manager', 
+                label: 'Manager', 
+                description: 'Oversee operations and team'
+              }
+            ].map(({ type, label, description }) => (
+              <div key={type} style={{ textAlign: 'center' }}>
+                <button
+                  onClick={() => setUserType(type)}
+                  className={`user-type-button ${userType === type ? 'active' : ''}`}
+                  style={{
+                    padding: '10px 16px',
+                    background: userType === type ? config.color : 'white',
+                    color: userType === type ? 'white' : '#64748b',
+                    border: `2px solid ${userType === type ? config.color : '#e5e7eb'}`,
+                    borderRadius: '8px',
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.5px',
+                    boxShadow: userType === type ? '0 4px 14px rgba(0, 0, 0, 0.15)' : 'none',
+                    minWidth: '100px'
+                  }}
+                >
+                  {label}
+                </button>
+                <p style={{
+                  fontSize: '11px',
+                  color: '#94a3b8',
+                  margin: '6px 0 0 0',
+                  lineHeight: '1.3'
+                }}>
+                  {description}
+                </p>
+              </div>
             ))}
           </div>
         </div>
